@@ -18,13 +18,13 @@ const expected = new Map([
   ["9798996205240", "/shop/one-small-proof/"],
 ]);
 
-test("catalogue has all seven works and valid unique edition ISBNs", () => {
+test("catalogue has all eight works and valid unique edition ISBNs", () => {
   assert.equal(validateCatalogue(), true);
-  assert.equal(catalogue.works.length, 7);
+  assert.equal(catalogue.works.length, 8);
   const actual = new Set(catalogue.works.flatMap((work) => work.editions.map((edition) => edition.isbn13).filter(Boolean)));
   assert.deepEqual(actual, new Set(expected.keys()));
   for (const isbn of actual) assert.equal(lookup.isValidIsbn13(isbn), true);
-  assert.equal(itemList().mainEntity.itemListElement.length, 7);
+  assert.equal(itemList().mainEntity.itemListElement.length, 8);
 });
 
 test("every production ISBN resolves to its own official destination", () => {
