@@ -178,6 +178,22 @@
       "editions": []
     },
     {
+      "id": "where-neither-of-us-ends",
+      "entityId": "https://ysgoldt.com/books.json#where-neither-of-us-ends",
+      "title": "Where Neither of Us Ends",
+      "type": "Novella",
+      "status": "forthcoming",
+      "canonicalUrl": "https://ysgoldt.com/coming-soon.html#where-neither-of-us-ends-title",
+      "image": "https://ysgoldt.com/assets/where-neither-of-us-ends-cover.jpg",
+      "imageType": "image/jpeg",
+      "imageWidth": 1410,
+      "imageHeight": 2250,
+      "description": "They don’t remember who they used to be. Now they’re drawn to each other, unsure whether it’s a beginning or a return. Five years ago, Elke woke in the ruins of the Bibliotheca Solis with no past, only her name and an instinct for alchemy. Ten years ago, Sjors woke much the same way in the ruins of Old Mercuria, with nothing but hands that knew how to mend broken things and a life built on keeping his distance. When Elke collapses near the salt flats, Sjors helps her recover. Both bound to Mercuria for work, they agree to share the road. Yet whenever they are close, strange things begin to happen. When an ancient automaton points them towards the ruins where Elke first woke, they follow it for answers, risking the bond they have begun to choose for themselves. In the shadows of their erased pasts, they must decide whether their growing devotion is an echo of who they used to be, or a choice they are making right now. Where Neither of Us Ends is the first installment in The Aequora Cycle.",
+      "genre": ["Science fantasy", "Romance"],
+      "language": "en",
+      "editions": []
+    },
+    {
       "id": "one-small-proof",
       "entityId": "https://ysgoldt.com/books.json#one-small-proof",
       "title": "One Small Proof",

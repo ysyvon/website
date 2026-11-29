@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { bookGraph, catalogue, escapeHtml, itemList, jsonLd, localHref, pressCard, replaceGeneratedBlock, statusLabel, validateCatalogue } from "./book-catalogue.mjs";
+import { bookGraph, catalogue, escapeHtml, itemList, jsonLd, localHref, pressCard, replaceGeneratedBlock, validateCatalogue } from "./book-catalogue.mjs";
 
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const check = process.argv.includes("--check");
@@ -53,24 +53,11 @@ const authorGraph = jsonLd([{
 }]);
 await update("about.html", (html) => replaceGeneratedBlock(html, "page-jsonld", authorGraph));
 
-function upcomingFacts(work) {
-  const editions = work.editions.length
-    ? work.editions.map((edition) => `${edition.format}${edition.isbn13 ? ` · ISBN ${edition.isbn13}` : ""}${edition.pages ? ` · ${edition.pages} pages` : ""}`).join("; ")
-    : "Edition details to be announced";
-  const date = work.publicationDate ? `<time datetime="${work.publicationDate}">${escapeHtml(new Date(`${work.publicationDate}T12:00:00Z`).toLocaleDateString("en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }))}</time>` : "";
-  const publisher = work.publisherId ? ` · <a href="${escapeHtml(localHref(catalogue.publisher.url, "/coming-soon.html"))}">${escapeHtml(catalogue.publisher.name)}</a>` : "";
-  const destination = work.editions.find((edition) => edition.purchaseUrl && new URL(edition.purchaseUrl).origin === "https://ysgoldt.com")?.purchaseUrl;
-  const action = destination && work.status === "published" ? `<p><a href="${escapeHtml(destination)}">Purchase from Ys Goldt →</a></p>` : "";
-  const announcementUrl = `https://ysgoldt.com/coming-soon.html#${work.id}-title`;
-  const newPage = work.canonicalUrl !== announcementUrl ? `<p><a href="${escapeHtml(localHref(work.canonicalUrl, "/coming-soon.html"))}">View official book page →</a></p>` : "";
-  return `<p class="forthcoming-status">${work.status === "forthcoming" ? "Forthcoming" : escapeHtml(statusLabel(work))}${date ? ` · ${date}` : ""}</p>\n<p class="book-inline-facts">By <a href="${escapeHtml(localHref(catalogue.author.url, "/coming-soon.html"))}">${escapeHtml(catalogue.author.name)}</a>${publisher}<br>${escapeHtml(editions)}</p>${newPage}${action}`;
-}
-
-const announced = ["if-not-heaven", "how-long-things-hold"].map((id) => catalogue.works.find((work) => work.id === id));
+const announced = ["if-not-heaven", "where-neither-of-us-ends", "how-long-things-hold"].map((id) => catalogue.works.find((work) => work.id === id));
 await update("coming-soon.html", (html) => {
   let next = replaceGeneratedBlock(html, "page-jsonld", jsonLd(announced.flatMap(bookGraph)));
   for (const work of announced) {
-    next = replaceGeneratedBlock(next, `${work.id}-title-facts`, upcomingFacts(work));
+    next = replaceGeneratedBlock(next, `${work.id}-title-facts`, "");
     const heading = new RegExp(`<h2 class="forthcoming-title" id="${work.id}-title"><em>[^<]*<\\/em><\\/h2>`);
     next = next.replace(heading, `<h2 class="forthcoming-title" id="${work.id}-title"><em>${escapeHtml(work.title)}</em></h2>`);
     const cardStart = next.lastIndexOf('<article class="forthcoming-book">', next.indexOf(`id="${work.id}-title"`));
