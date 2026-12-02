@@ -573,7 +573,7 @@ img {
   margin: 0;
   border: 0;
   border-radius: 0;
-  transform: scale(1.2);
+  object-position: center 32%;
 }
 
 .about-copy p:last-child {

@@ -1,0 +1,162 @@
+/* Editorial profile: overrides are confined to the press page. */
+.press-page {
+  font-size: 16px;
+  -webkit-touch-callout: default;
+}
+.press-page .site { width: min(calc(100% - 48px), 1040px); }
+.press-page .hero { margin-bottom: 28px; }
+.press-page .press-panel {
+  padding: 44px 0 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  animation: none;
+}
+.press-page .press-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+  width: 100%;
+}
+.press-page .press-portrait { margin: 0; min-width: 0; width: min(100%, 280px); }
+.press-page .press-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 32%;
+}
+.press-page .press-portrait figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.press-page .press-intro h1 {
+  margin: 0 0 16px;
+  font-size: clamp(36px, 4.6vw, 54px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.press-page .press-kicker {
+  font-size: 13px;
+  letter-spacing: .12em;
+  line-height: 1.6;
+}
+.press-page .press-intro-copy p:not(.press-kicker) {
+  margin: 0 0 24px;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.press-page .press-intro-copy .press-deck { font-size: 18px; line-height: 1.6; }
+.press-page .press-text-link { font-size: 14px; line-height: 1.8; }
+.press-page .press-panel a {
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+}
+.press-page .press-panel a:hover { text-decoration-thickness: 2px; }
+.press-page .press-panel :is(a, summary):focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 5px;
+}
+.press-page .press-section {
+  margin-top: clamp(52px, 8vw, 88px);
+  padding-top: clamp(30px, 4vw, 44px);
+  scroll-margin-top: 24px;
+}
+.press-page .press-section h2 {
+  max-width: 30ch;
+  margin: 10px 0 26px;
+  font-size: clamp(23px, 3vw, 30px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -.025em;
+}
+.press-page .press-section > p:not(.press-kicker):not(.press-usage-note) {
+  max-width: 66ch;
+  font-size: 16px;
+  line-height: 1.85;
+  margin-bottom: 22px;
+}
+.press-page .press-prose { padding-right: clamp(0px, 12vw, 160px); }
+.press-page .press-resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.press-page .press-interview-subject { margin-top: 28px; scroll-margin-top: 24px; }
+.press-page .press-interview-subject h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.press-page .press-interview-subject p {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 16px;
+  line-height: 1.85;
+}
+.press-page .press-bios { margin-top: 32px; }
+.press-page .press-bios > p { margin-bottom: 12px; }
+.press-page details { border-bottom: 1px solid var(--line); }
+.press-page summary {
+  padding: 16px 0;
+  cursor: pointer;
+  font-size: 14px;
+}
+.press-page details p { margin: 8px 0 20px; line-height: 1.85; }
+.press-page .press-usage-note { font-size: 14px; line-height: 1.8; }
+.press-page .press-book-grid { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 34px; }
+.press-page .press-book-card {
+  grid-template-columns: 128px minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 44px);
+  padding: 30px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+.press-page .press-book-cover {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.press-page .press-book-status { font-size: 13px; margin-bottom: 8px; }
+.press-page .press-book-copy h3 { font-size: 20px; font-weight: 400; line-height: 1.5; min-height: 0; margin-bottom: 10px; }
+.press-page .press-book-copy h3 a { text-decoration: none; }
+.press-page .press-book-copy h3 a:hover { text-decoration: underline; }
+.press-page .press-book-meta { font-size: 14px; line-height: 1.8; }
+.press-page .press-book-description { max-width: 72ch; font-size: .875rem; line-height: 1.7; flex: initial; }
+.press-page .press-book-assets { gap: 8px 24px; margin-top: 12px; }
+.press-page .press-book-assets a { font-size: 14px; text-transform: none; letter-spacing: 0; padding-block: 5px; }
+.press-page .press-book-assets a::after { content: none; }
+.press-page .press-contact { max-width: 760px; }
+.press-page .press-contact .tally-contact-form { margin-top: 28px; }
+@media (max-width: 720px) {
+  .press-page .site { width: calc(100% - 36px); }
+  .press-page .press-panel { padding: 28px 0 0; }
+  .press-page .press-intro { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+  .press-page .press-portrait { width: min(100%, 220px); }
+  .press-page .press-intro h1 { margin-top: 10px; }
+  .press-page .press-intro-copy { max-width: 38ch; }
+  .press-page .press-prose { padding-right: 0; }
+  .press-page .press-book-card { grid-template-columns: 90px minmax(0, 1fr); gap: 22px; }
+  .press-page .press-book-copy h3 { font-size: 18px; }
+}
+@media (max-width: 400px) {
+  .press-page .press-book-card { grid-template-columns: 68px minmax(0, 1fr); gap: 18px; }
+  .press-page .press-book-meta { font-size: 13px; }
+}
+@media print {
+  .press-page .tabs, .press-page .site-footer, .press-page iframe { display: none; }
+  .press-page details::details-content { content-visibility: visible; }
+  .press-page .press-book-card { break-inside: avoid; }
+}

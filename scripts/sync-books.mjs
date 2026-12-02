@@ -44,7 +44,7 @@ for (const file of ["index.html", "books.html"]) {
 
 const authorGraph = jsonLd([{
   "@type": "Person", "@id": catalogue.author.id, name: catalogue.author.name, url: catalogue.author.url,
-  mainEntityOfPage: catalogue.author.url, image: "https://ysgoldt.com/ysprofile.png",
+  mainEntityOfPage: catalogue.author.url, image: "https://ysgoldt.com/assets/YsGoldt_AuthorPhoto.jpg",
   jobTitle: ["Writer", "Artist", "Editor"],
   description: "Ys Goldt is a multidisciplinary writer and artist working across fiction, interactive media, design, and performance.",
   sameAs: catalogue.author.sameAs,
@@ -83,7 +83,12 @@ await update("sitemap.xml", (xml) => {
 });
 
 await update("press.html", (html) => {
-  return replaceGeneratedBlock(html, "press-cards", catalogue.works.map(pressCard).join("\n"));
+  // Press-page presentation only; retain full catalogue synopses elsewhere.
+  const works = [...catalogue.works].sort((a, b) => (b.storefrontPriority ?? 0) - (a.storefrontPriority ?? 0));
+  const cards = works.map((work) => pressCard(work.id === "where-neither-of-us-ends"
+    ? { ...work, description: "A science-fantasy romance about two people with erased pasts, drawn together by a devotion that may be a memory or a new beginning." }
+    : work));
+  return replaceGeneratedBlock(html, "press-cards", cards.join("\n"));
 });
 
 console.log(check ? "Book metadata matches books.json." : "Synced book metadata from books.json.");
