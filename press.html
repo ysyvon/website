@@ -2,7 +2,7 @@
 <html lang="en-GB">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-gIRrtOW2EqIq5lU5CjgAOyOqFO/WpAGkfTyK5yY3wjc=' https://tally.so; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://tally.so; frame-src https://tally.so; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://ys-press-contact.ysgoldt.workers.dev; frame-src https://challenges.cloudflare.com; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ys Goldt | Author Profile &amp; Press</title>
     <meta name="description" content="Ys Goldt, creator of strange and tender things. Fiction, art, the Everglades and Nachtljocht Press, with biographies and materials for literary conversations.">
@@ -322,19 +322,96 @@
           <section class="press-section press-contact" id="press-contact" aria-labelledby="press-contact-heading">
             <h2 id="press-contact-heading">Press contact</h2>
             <p>For interviews, literary conversations, podcasts, radio appearances, editorial features, speaking engagements or review enquiries, please get in touch below. Complimentary digital and physical review copies are available to reviewers, creators and media upon request.</p>
-            <p class="press-usage-note">If the form does not load, <a href="https://tally.so/r/5B7kG6">open the press contact form directly</a>.</p>
-            <iframe
-              class="tally-contact-form"
-              src="https://tally.so/embed/5B7kG6?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
-              data-tally-src="https://tally.so/embed/5B7kG6?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
-              loading="lazy"
-              width="100%"
-              height="1418"
-              frameborder="0"
-              marginheight="0"
-              marginwidth="0"
-              title="Ys Goldt Press Contact Form"
-            ></iframe>
+            <p class="press-form-notice" id="press-form-notice">You can also email <a href="mailto:hello@ysgoldt.com">hello@ysgoldt.com</a> directly.</p>
+            <noscript><p>Please enable JavaScript to use the conditional form, or email <a href="mailto:hello@ysgoldt.com">hello@ysgoldt.com</a>.</p></noscript>
+            <form class="press-form" id="press-form" aria-describedby="press-form-notice" hidden>
+              <p class="press-form-help">Fields marked with * are required.</p>
+              <fieldset class="press-form-types">
+                <legend>What is your enquiry about? *</legend>
+                <div class="press-form-choices">
+                  <label><input type="radio" name="request_type" value="interview" required> <span>Interview or conversation</span></label>
+                  <label><input type="radio" name="request_type" value="permission" required> <span>Image or excerpt permission</span></label>
+                  <label><input type="radio" name="request_type" value="review" required> <span>Review copy</span></label>
+                  <label><input type="radio" name="request_type" value="appearance" required> <span>Speaking or appearance request</span></label>
+                  <label><input type="radio" name="request_type" value="other" required> <span>Something else</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="press-form-section">
+                <legend>Your details</legend>
+                <div class="press-form-grid">
+                  <label>Your name *<input name="name" autocomplete="name" maxlength="160" required></label>
+                  <label>Email address *<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+                  <label>Publication or organisation<input name="organisation" autocomplete="organization" maxlength="200"></label>
+                  <label>Website<input type="url" name="website" placeholder="https://" maxlength="1000"></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="press-form-section" data-request-section="interview" hidden disabled>
+                <legend>Interview details</legend>
+                <label>Interview format *<select name="interview_format" required><option value="">Choose a format</option><option>Written interview</option><option>Podcast or audio</option><option>Radio</option><option>Video</option><option>In person</option><option>Other / to be discussed</option></select></label>
+                <label>Topics or proposed questions *<textarea name="interview_topics" rows="4" maxlength="6000" required></textarea></label>
+                <div class="press-form-grid">
+                  <label>Approximate duration<input name="interview_duration" placeholder="e.g. 30 minutes" maxlength="160"></label>
+                  <label>Preferred dates and time zone<input name="interview_availability" maxlength="300"></label>
+                  <label>Editorial deadline<input type="date" name="interview_deadline"></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="press-form-section" data-request-section="permission" hidden disabled>
+                <legend>Permission details</legend>
+                <label>Material requested *<select name="permission_material" id="permission-material" required><option value="">Choose material</option><option value="image">Image or author photograph</option><option value="excerpt">Text excerpt</option><option value="both">Image and text excerpt</option><option value="other">Other</option></select></label>
+                <label>Title of the work or link to the material *<input name="permission_work" maxlength="1000" required></label>
+                <div data-material-section="image" hidden>
+                  <label>Which image(s) would you like to use? *<textarea name="permission_images" rows="3" maxlength="4000" required disabled></textarea></label>
+                </div>
+                <div data-material-section="excerpt" hidden>
+                  <label>Passage, page numbers or approximate word count *<textarea name="permission_excerpt" rows="3" maxlength="6000" required disabled></textarea></label>
+                </div>
+                <label>How and where will the material be used? *<textarea name="permission_use" rows="4" maxlength="6000" required></textarea></label>
+                <div class="press-form-grid">
+                  <label>Publication format<input name="permission_format" placeholder="e.g. website, print, exhibition" maxlength="300"></label>
+                  <label>Audience, circulation or distribution<input name="permission_distribution" maxlength="300"></label>
+                  <label>Language and territory<input name="permission_territory" maxlength="300"></label>
+                  <label>Permission needed by<input type="date" name="permission_deadline"></label>
+                </div>
+                <p class="press-form-help">Submitting a request does not grant permission. Please wait for written confirmation.</p>
+              </fieldset>
+
+              <fieldset class="press-form-section" data-request-section="review" hidden disabled>
+                <legend>Review copy details</legend>
+                <label>Which title(s) would you like to review? *<textarea name="review_titles" rows="3" maxlength="2000" required></textarea></label>
+                <label>Preferred format *<select name="review_format" id="review-format" required><option value="">Choose a format</option><option value="digital">Digital</option><option value="physical">Physical</option><option value="either">Either</option></select></label>
+                <div data-shipping-section hidden>
+                  <p class="press-form-help">For a physical copy, we will arrange a delivery address by email after confirming availability.</p>
+                </div>
+                <label>Where will your review appear? *<textarea name="review_outlet" rows="3" maxlength="3000" required></textarea></label>
+                <label>Review deadline, if any<input type="date" name="review_deadline"></label>
+              </fieldset>
+
+              <fieldset class="press-form-section" data-request-section="appearance" hidden disabled>
+                <legend>Event details</legend>
+                <label>Event name *<input name="event_name" maxlength="300" required></label>
+                <div class="press-form-grid">
+                  <label>Event format *<select name="event_format" required><option value="">Choose a format</option><option>Online</option><option>In person</option><option>Hybrid</option><option>To be discussed</option></select></label>
+                  <label>Proposed date<input type="date" name="event_date"></label>
+                </div>
+                <label>Location and time zone<input name="event_location" maxlength="300"></label>
+                <label>Proposed topic, audience and role *<textarea name="event_details" rows="4" maxlength="6000" required></textarea></label>
+                <label>Honorarium and travel arrangements, if applicable<input name="event_budget" maxlength="500"></label>
+              </fieldset>
+
+              <fieldset class="press-form-section" data-request-section="other" hidden disabled>
+                <legend>Enquiry details</legend>
+                <label>Subject *<input name="other_subject" maxlength="300" required></label>
+              </fieldset>
+
+              <label class="press-form-message"><span id="press-message-label">Your message *</span><textarea name="message" rows="5" maxlength="10000" required></textarea></label>
+              <p class="press-form-help">Your details will be used to respond to your enquiry. <a href="./privacy-policy.html">Privacy Policy</a></p>
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGm7m1gOiq-Ivzjk" data-action="press-contact" data-size="flexible" data-theme="auto"></div>
+              <button class="press-form-submit" type="submit">Send enquiry</button>
+              <p class="press-form-status" id="press-form-status" role="status" aria-live="polite"></p>
+            </form>
           </section>
         </div>
       </section>
@@ -346,28 +423,7 @@
       </footer>
     </main>
 
-    <script>
-      var d = document;
-      var w = "https://tally.so/widgets/embed.js";
-      var v = function () {
-        if (typeof Tally !== "undefined") {
-          Tally.loadEmbeds();
-        } else {
-          d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (iframe) {
-            iframe.src = iframe.dataset.tallySrc;
-          });
-        }
-      };
-
-      if (typeof Tally !== "undefined") {
-        v();
-      } else if (d.querySelector('script[src="' + w + '"]') === null) {
-        var s = document.createElement("script");
-        s.src = w;
-        s.onload = v;
-        s.onerror = v;
-        d.body.appendChild(s);
-      }
-    </script>
+    <script src="./press-form.js" defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
   </body>
 </html>
