@@ -1,14 +1,17 @@
 (() => {
-  const form = document.querySelector('#press-form');
+  // Both pages share submission, Turnstile and error handling.
+  const form = document.querySelector('#press-form, #contact-form');
   if (!form) return;
 
-  const status = document.querySelector('#press-form-status');
+  const status = form.querySelector('[role="status"]');
   const material = form.elements.permission_material;
   const submit = form.querySelector('[type="submit"]');
   const endpoint = 'https://ys-press-contact.ysgoldt.workers.dev';
   let sending = false;
 
   function updateSections() {
+    // The short contact form has no conditional sections.
+    if (!material) return;
     const type = form.elements.request_type.value;
     form.querySelectorAll('[data-request-section]').forEach((section) => {
       const active = section.dataset.requestSection === type;
@@ -26,11 +29,6 @@
     });
     form.querySelector('[data-shipping-section]').hidden =
       type !== 'review' || !['physical', 'either'].includes(form.elements.review_format.value);
-    document.querySelector('#press-message-label').textContent =
-      ['interview', 'permission', 'review', 'appearance'].includes(type)
-        ? 'Anything else you would like to share?'
-        : 'Your message *';
-    form.elements.message.required = !type || type === 'other';
   }
 
   form.addEventListener('change', () => {

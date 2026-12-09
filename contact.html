@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-RcdX9MyUxTFeqbTAIjAilm/p2bncFQyal7ZnFKmlEk4=' https://tally.so; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://tally.so; frame-src https://tally.so; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://ys-press-contact.ysgoldt.workers.dev; frame-src https://challenges.cloudflare.com; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Contact Ys Goldt | General Inquiries</title>
     <meta name="description" content="Contact Ys Goldt for general inquiries.">
@@ -24,6 +24,7 @@
     <meta name="twitter:image:alt" content="Black-and-white portrait of Ys Goldt with dark hair and a sheer black veil">
     <link rel="icon" type="image/png" href="./favicon.png?v=20260818">
     <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./press.css">
     <script src="./disable-context-menu.js" defer></script>
     <link rel="stylesheet" href="kofi-footer.css">
   </head>
@@ -46,17 +47,21 @@
         <div class="panel active">
           <div class="panel-inner panel-contact">
             <p class="contact-note">For inquiries regarding press and review copy requests, please use the form on the <a class="bio-link" href="./press.html#press-contact">Press &amp; Media page</a>. For all other inquiries, use the form below.</p>
-            <iframe
-              class="tally-contact-form"
-              data-tally-src="https://tally.so/embed/zx6jv1?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
-              loading="lazy"
-              width="100%"
-              height="100"
-              frameborder="0"
-              marginheight="0"
-              marginwidth="0"
-              title="Ys Goldt Contact Form"
-            ></iframe>
+            <noscript><p>Please enable JavaScript to use the form, or email <a href="mailto:hello@ysgoldt.com">hello@ysgoldt.com</a>.</p></noscript>
+            <form class="press-form" id="contact-form" aria-label="General enquiry" hidden>
+              <input type="hidden" name="request_type" value="other">
+              <p class="press-form-help">Fields marked with * are required.</p>
+              <div class="press-form-grid">
+                <label>Your name *<input name="name" autocomplete="name" maxlength="160" required></label>
+                <label>Email address *<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+              </div>
+              <label>Subject *<input name="other_subject" maxlength="300" required></label>
+              <label>Your message *<textarea name="message" rows="6" maxlength="10000" required></textarea></label>
+              <p class="press-form-help">Your details will be used to respond to your enquiry. <a href="./privacy-policy.html">Privacy Policy</a></p>
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAGm7m1gOiq-Ivzjk" data-action="press-contact" data-size="flexible" data-theme="auto"></div>
+              <button class="press-form-submit" type="submit">Send enquiry</button>
+              <p class="press-form-status" role="status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
       </section>
@@ -66,28 +71,7 @@
         <div class="kofi-footer"><a class="kofi-footer-button" href="https://ko-fi.com/V7P6292FJW" target="_blank" rel="noopener noreferrer"><img src="assets/kofi-cup-border.png" alt="" aria-hidden="true">Support me on Ko-fi</a></div>
       </footer>
     </main>
-    <script>
-      var d = document;
-      var w = "https://tally.so/widgets/embed.js";
-      var v = function () {
-        if (typeof Tally !== "undefined") {
-          Tally.loadEmbeds();
-        } else {
-          d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(function (iframe) {
-            iframe.src = iframe.dataset.tallySrc;
-          });
-        }
-      };
-
-      if (typeof Tally !== "undefined") {
-        v();
-      } else if (d.querySelector('script[src="' + w + '"]') === null) {
-        var s = d.createElement("script");
-        s.src = w;
-        s.onload = v;
-        s.onerror = v;
-        d.body.appendChild(s);
-      }
-    </script>
+    <script src="./press-form.js" defer></script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" defer></script>
   </body>
 </html>

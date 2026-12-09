@@ -332,7 +332,6 @@
                   <label><input type="radio" name="request_type" value="permission" required> <span>Image or excerpt permission</span></label>
                   <label><input type="radio" name="request_type" value="review" required> <span>Review copy</span></label>
                   <label><input type="radio" name="request_type" value="appearance" required> <span>Speaking or appearance request</span></label>
-                  <label><input type="radio" name="request_type" value="other" required> <span>Something else</span></label>
                 </div>
               </fieldset>
 
@@ -398,12 +397,7 @@
                 <label>Honorarium and travel arrangements, if applicable<input name="event_budget" maxlength="500"></label>
               </fieldset>
 
-              <fieldset class="press-form-section" data-request-section="other" hidden disabled>
-                <legend>Enquiry details</legend>
-                <label>Subject *<input name="other_subject" maxlength="300" required></label>
-              </fieldset>
-
-              <label class="press-form-message"><span id="press-message-label">Your message *</span><textarea name="message" rows="5" maxlength="10000" required></textarea></label>
+              <label class="press-form-message">Anything else you would like to share?<textarea name="message" rows="5" maxlength="10000"></textarea></label>
               <p class="press-form-help">Your details will be used to respond to your enquiry. <a href="./privacy-policy.html">Privacy Policy</a></p>
               <div class="cf-turnstile" data-sitekey="0x4AAAAAAGm7m1gOiq-Ivzjk" data-action="press-contact" data-size="flexible" data-theme="auto"></div>
               <button class="press-form-submit" type="submit">Send enquiry</button>
