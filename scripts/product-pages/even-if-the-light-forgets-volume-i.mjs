@@ -30,7 +30,7 @@ export default String.raw`<!doctype html>
     <link rel="icon" type="image/png" href="../../favicon.png?v=20260818">
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../kofi-footer.css">
-    <script src="../../disable-context-menu.js" defer></script>
+    <script src="../../disable-context-menu.js?v=20261209-2" defer></script>
   </head>
   <body class="product-landing-page" data-disable-context-menu>
     <main class="site product-landing-site">
@@ -43,12 +43,11 @@ export default String.raw`<!doctype html>
           <p><a class="cta-button product-buy-button" href="../../sample-even-if-the-light-forgets.html">READ A SAMPLE →</a></p>
           <p class="product-landing-description">She’s spent her whole life learning not to need anyone. He’s spent his learning he doesn’t deserve to be needed.</p>
           <p>An adult fantasy of alchemy, ruin, slow-burn romance, found family, and fragile hope.</p>
-          <a class="forthcoming-rating" href="https://www.goodreads.com/book/show/252608342-even-if-the-light-forgets" target="_blank" rel="noopener noreferrer" aria-label="4.75 out of 5 stars on Goodreads">
-            <span class="forthcoming-rating-star" aria-hidden="true">★</span>
-            <span><strong>4.75</strong> stars on Goodreads</span>
-          </a>
           <!-- BOOKS-GENERATED:purchase-actions:START -->
           <!-- BOOKS-GENERATED:purchase-actions:END -->
+          <a class="cta-button product-goodreads-button" href="https://www.goodreads.com/book/show/252608342-even-if-the-light-forgets" target="_blank" rel="noopener noreferrer" aria-label="Goodreads">
+            <span>Goodreads</span><span aria-hidden="true">→</span>
+          </a>
           <!-- BOOKS-GENERATED:edition-facts:START -->
           <!-- BOOKS-GENERATED:edition-facts:END -->
         </div>

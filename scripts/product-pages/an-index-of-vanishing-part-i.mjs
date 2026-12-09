@@ -30,7 +30,7 @@ export default String.raw`<!doctype html>
     <link rel="icon" type="image/png" href="../../favicon.png?v=20260818">
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../kofi-footer.css">
-    <script src="../../disable-context-menu.js" defer></script>
+    <script src="../../disable-context-menu.js?v=20261209-2" defer></script>
   </head>
   <body class="product-landing-page" data-disable-context-menu>
     <main class="site product-landing-site">
@@ -43,12 +43,11 @@ export default String.raw`<!doctype html>
           <p><a class="cta-button product-buy-button" href="../../sample-an-index-of-vanishing.html">READ A SAMPLE →</a></p>
           <p class="product-landing-description">Tibet, 1938. Matthias Krüger was sent to watch the Reich’s most classified asset. He never expected her to see him.</p>
           <p>A slow-burn historical romance about obsession, longing, and the cost of being seen.</p>
-          <a class="forthcoming-rating" href="https://www.goodreads.com/book/show/255665379-an-index-of-vanishing---part-i" target="_blank" rel="noopener noreferrer" aria-label="4 out of 5 stars on Goodreads">
-            <span class="forthcoming-rating-star" aria-hidden="true">★</span>
-            <span><strong>4</strong> stars on Goodreads</span>
-          </a>
           <!-- BOOKS-GENERATED:purchase-actions:START -->
           <!-- BOOKS-GENERATED:purchase-actions:END -->
+          <a class="cta-button product-goodreads-button" href="https://www.goodreads.com/book/show/255665379-an-index-of-vanishing---part-i" target="_blank" rel="noopener noreferrer" aria-label="Goodreads">
+            <span>Goodreads</span><span aria-hidden="true">→</span>
+          </a>
           <!-- BOOKS-GENERATED:edition-facts:START -->
           <!-- BOOKS-GENERATED:edition-facts:END -->
         </div>

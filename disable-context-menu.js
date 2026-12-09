@@ -30,11 +30,13 @@
     const main = document.querySelector('main');
     if (main) {
       if (!main.id) main.id = 'main-content';
-      const skipLink = document.createElement('a');
-      skipLink.className = 'skip-link';
-      skipLink.href = `#${main.id}`;
-      skipLink.textContent = 'Skip to main content';
-      document.body.prepend(skipLink);
+      if (!document.querySelector('.skip-link')) {
+        const skipLink = document.createElement('a');
+        skipLink.className = 'skip-link';
+        skipLink.href = `#${main.id}`;
+        skipLink.textContent = 'Skip to main content';
+        document.body.prepend(skipLink);
+      }
     }
 
     enhanceTabs();

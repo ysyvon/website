@@ -12,6 +12,28 @@
   box-shadow: none;
   animation: none;
 }
+.press-page .tab.active,
+.press-page .press-section h2,
+.press-page .press-book-status,
+.press-page .press-resource-links a,
+.press-page .press-book-assets a,
+.press-page .press-contact a { color: var(--olive); }
+.press-page .press-intro-copy { border-left: 3px solid var(--olive); padding-left: 24px; }
+.press-page .press-bios details,
+.press-page .press-book-card { background: color-mix(in srgb, var(--olive) 18%, var(--bg)); }
+.press-page .press-bios details { padding-inline: 14px; }
+.press-page .press-bios details + details { margin-top: 8px; }
+.press-page .press-book-card { padding-inline: 20px; }
+.press-page .press-book-card:nth-child(even) {
+  background: color-mix(in srgb, var(--mushroom) 22%, var(--bg));
+}
+.press-page .press-book-status {
+  display: inline-block;
+  padding: 3px 7px;
+  background: var(--olive);
+  color: var(--button-fg);
+  letter-spacing: .08em;
+}
 .press-page .press-intro {
   display: grid;
   grid-template-columns: minmax(0, 280px) minmax(0, 1fr);

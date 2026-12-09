@@ -30,7 +30,7 @@ export default String.raw`<!doctype html>
     <link rel="icon" type="image/png" href="../../favicon.png?v=20260818">
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../kofi-footer.css">
-    <script src="../../disable-context-menu.js" defer></script>
+    <script src="../../disable-context-menu.js?v=20261209-2" defer></script>
   </head>
   <body class="product-landing-page" data-disable-context-menu>
     <main class="site product-landing-site">
