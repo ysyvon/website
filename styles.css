@@ -681,15 +681,6 @@ img {
   object-position: center top;
 }
 
-.practise-figure figcaption {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
-  letter-spacing: 0.04em;
-  text-align: center;
-}
-
 .practise-figure-manuscript {
   margin-top: 42px;
 }
