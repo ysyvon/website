@@ -685,6 +685,10 @@ img {
   margin-top: 42px;
 }
 
+.practise-figure-conversation {
+  width: min(100%, 450px);
+}
+
 /* About: personal library */
 .cabinet {
   width: min(100%, 680px);
@@ -705,6 +709,7 @@ img {
   margin: 0 0 32px;
   font-size: 14px;
   line-height: 1.8;
+  text-align: center;
 }
 
 .cabinet section + section {
