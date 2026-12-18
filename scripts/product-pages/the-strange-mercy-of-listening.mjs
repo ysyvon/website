@@ -27,9 +27,8 @@ export default String.raw`<!doctype html>
     <!-- BOOKS-GENERATED:book-jsonld:END -->
     <!-- BOOKS-GENERATED:breadcrumbs-jsonld:START -->
     <!-- BOOKS-GENERATED:breadcrumbs-jsonld:END -->
-    <link rel="icon" type="image/png" href="../../favicon.png?v=20260818">
-    <link rel="icon" type="image/svg+xml" href="../../assets/ys_light_logo.svg" media="(prefers-color-scheme: light)">
-    <link rel="icon" type="image/svg+xml" href="../../assets/ys_dark_logo.svg" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="../../assets/ys-favicon-light.png?v=2">
+    <link rel="icon" type="image/svg+xml" href="../../assets/ys-favicon.svg?v=2">
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../kofi-footer.css">
     <script src="../../disable-context-menu.js?v=20261209-2" defer></script>
