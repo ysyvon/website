@@ -99,7 +99,7 @@
   line-height: 1.4;
   letter-spacing: -.025em;
 }
-.press-page .press-section > p:not(.press-kicker):not(.press-usage-note) {
+.press-page :is(.press-category, .press-section) > p:not(.press-kicker):not(.press-usage-note) {
   max-width: 66ch;
   font-size: 16px;
   line-height: 1.85;
@@ -114,6 +114,13 @@
   line-height: 1.7;
 }
 .press-page .press-interview-subject { margin-top: 28px; scroll-margin-top: 24px; }
+.press-page .press-category > summary h2,
+.press-page .press-interview-subject > summary h3 {
+  display: inline;
+  margin: 0;
+}
+.press-page .press-category > summary { padding: 10px 0 20px; }
+.press-page .press-interview-subject { margin-top: 8px; }
 .press-page .press-interview-subject h3 {
   margin: 0 0 8px;
   font-size: 17px;
@@ -129,6 +136,9 @@
 .press-page .press-bios { margin-top: 32px; }
 .press-page .press-bios > p { margin-bottom: 12px; }
 .press-page details { border-bottom: 1px solid var(--line); }
+.press-page :is(.press-category, .press-interview-subject):not([open]) {
+  border-bottom: 0;
+}
 .press-page summary {
   padding: 16px 0;
   cursor: pointer;

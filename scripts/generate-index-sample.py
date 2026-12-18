@@ -109,6 +109,8 @@ def render_page(source):
 {structured_data}
     </script>
     <link rel="icon" type="image/png" href="./favicon.png?v=20260818">
+    <link rel="icon" type="image/svg+xml" href="./assets/ys_light_logo.svg" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/svg+xml" href="./assets/ys_dark_logo.svg" media="(prefers-color-scheme: dark)">
     <link rel="stylesheet" href="./styles.css">
     <link rel="stylesheet" href="./kofi-footer.css">
     <script src="./disable-context-menu.js" defer></script>
@@ -116,11 +118,11 @@ def render_page(source):
   <body class="detail-page book-sample-page" data-disable-context-menu>
     <main class="site site-detail serial-sample-site">
       <section class="hero" aria-label="Ys Goldt">
-        <p class="page-title">Ys Goldt</p>
+        <p class="page-title"><a href="./books/index.html" aria-label="Books by Ys Goldt">Ys Goldt</a></p>
         <p class="page-subtitle">creator of strange and tender things</p>
       </section>
       <nav class="tabs" aria-label="Sections">
-        <a class="tab active" href="./index.html" aria-current="page">Books</a>
+        <a class="tab active" href="./books/index.html" aria-current="page">Books</a>
         <a class="tab" href="./coming-soon.html">Coming Soon</a>
         <a class="tab" href="./works.html">Works</a>
         <a class="tab" href="https://indefenceofnonsense.substack.com" target="_blank" rel="noopener noreferrer">Journal</a>

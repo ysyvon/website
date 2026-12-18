@@ -173,6 +173,8 @@ function documentShell({ head, bodyClass, content, rootPrefix, selectable = fals
     <meta name="viewport" content="width=device-width, initial-scale=1">
 ${head}
     <link rel="icon" type="image/png" href="${rootPrefix}favicon.png?v=20260818">
+    <link rel="icon" type="image/svg+xml" href="${rootPrefix}assets/ys_light_logo.svg" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/svg+xml" href="${rootPrefix}assets/ys_dark_logo.svg" media="(prefers-color-scheme: dark)">
     <link rel="stylesheet" href="${rootPrefix}styles.css">
     <link rel="stylesheet" href="${rootPrefix}kofi-footer.css">
     <script src="${rootPrefix}disable-context-menu.js" defer></script>
@@ -186,7 +188,7 @@ ${content}
 
 function mainNavigation(active, rootPrefix) {
   const items = [
-    ["Books", `${rootPrefix}index.html`, "books"],
+    ["Books", `${rootPrefix}books/index.html`, "books"],
     ["Coming Soon", `${rootPrefix}coming-soon.html`, "coming-soon"],
     ["Serial", `${rootPrefix}serial/how-long-things-hold/index.html`, "serial"],
     ["Works", `${rootPrefix}works.html`, "works"],
@@ -208,7 +210,7 @@ ${links}
 
 function siteHero(titleTag = "h1") {
   return `      <section class="hero" aria-label="Ys Goldt">
-        <${titleTag} class="page-title">Ys Goldt</${titleTag}>
+        <${titleTag} class="page-title"><a href="${rootPrefix}books/index.html" aria-label="Books by Ys Goldt">Ys Goldt</a></${titleTag}>
         <p class="page-subtitle">creator of strange and tender things</p>
       </section>`;
 }

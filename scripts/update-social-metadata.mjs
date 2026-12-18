@@ -5,7 +5,7 @@ const root = resolve(import.meta.dirname, "..");
 // Only pages that intentionally share the general site card belong here.
 // Journal, serial, and product pages have their own titles and images.
 const pages = {
-  "index.html": "Ys Goldt | Writer, Artist & Interactive Storyteller",
+  "index.html": "Ys Goldt | Fiction, Design &amp; Independent Ventures",
   "about.html": "About Ys Goldt | Writer, Artist & Multidisciplinary Creator",
   "books.html": "Books by Ys Goldt | Literary Fiction & Novellas",
   "ordinary-scores.html": "Ordinary Scores | Participatory Performance by Ys Goldt",

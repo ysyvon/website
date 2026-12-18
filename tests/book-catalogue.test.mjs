@@ -85,7 +85,7 @@ test("verified prices can produce edition-specific Product and Offer markup", ()
 });
 
 test("public HTML contains matching structured data and crawlable edition facts", async () => {
-  const pages = ["index.html", "books.html", "about.html", "coming-soon.html", "press.html", ...catalogue.works.filter((work) => work.canonicalUrl.includes("/shop/")).map((work) => new URL(work.canonicalUrl).pathname.slice(1) + "index.html")];
+  const pages = ["index.html", "books.html", "books/index.html", "about.html", "coming-soon.html", "press.html", ...catalogue.works.filter((work) => work.canonicalUrl.includes("/shop/")).map((work) => new URL(work.canonicalUrl).pathname.slice(1) + "index.html")];
   for (const page of pages) {
     const html = await readFile(resolve(root, page), "utf8");
     for (const [, source] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => JSON.parse(source), page);
@@ -111,8 +111,8 @@ test("public HTML contains matching structured data and crawlable edition facts"
     const html = await readFile(resolve(root, page), "utf8");
     assert.match(html.slice(html.indexOf("<body")), new RegExp(isbn), page);
   }
-  const home = await readFile(resolve(root, "index.html"), "utf8");
-  assert.equal(home.match(/class="books-store"/g)?.length, 1);
+  const storefront = await readFile(resolve(root, "books/index.html"), "utf8");
+  assert.equal(storefront.match(/class="books-store"/g)?.length, 1);
   const sitemap = await readFile(resolve(root, "sitemap.xml"), "utf8");
   assert.match(sitemap, /https:\/\/ysgoldt\.com\/press\.html/);
   assert.doesNotMatch(sitemap, /book-lookup\.html|shop\/(?:an-index-of-vanishing-part-i|even-if-the-light-forgets-volume-i|the-strange-mercy-of-listening)-digital\//);
@@ -143,7 +143,7 @@ test("the book grid is local and available digital editions open the matching Ko
     ["shelves-of-memory-digital", "https://ko-fi.com/s/d89808e9fb"],
     ["one-small-proof", "https://ko-fi.com/s/aaafde10ae"],
   ]);
-  for (const file of ["index.html", "books.html"]) {
+  for (const file of ["books.html"]) {
     const html = await readFile(resolve(root, file), "utf8");
     assert.equal(html.match(/class="books-grid-card"/g)?.length, listings.size + 1);
     assert.match(html, /<div class="books-grid">\s*<article class="books-grid-card">\s*<a class="books-grid-card-link" href="shop\/one-small-proof\/index\.html">/);

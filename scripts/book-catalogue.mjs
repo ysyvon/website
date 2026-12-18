@@ -144,7 +144,7 @@ export function jsonLd(graph) {
 
 export function itemList() {
   return {
-    "@type": "CollectionPage", "@id": `${siteOrigin}/#books`, url: `${siteOrigin}/`, name: "Books by Ys Goldt",
+    "@type": "CollectionPage", "@id": `${siteOrigin}/books/#books`, url: `${siteOrigin}/books/`, name: "Books by Ys Goldt",
     mainEntity: { "@type": "ItemList", itemListElement: catalogue.works.map((work, index) => ({
       "@type": "ListItem", position: index + 1, name: work.title, url: work.canonicalUrl,
     })) },

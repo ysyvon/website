@@ -28,13 +28,15 @@ export default String.raw`<!doctype html>
     <!-- BOOKS-GENERATED:breadcrumbs-jsonld:START -->
     <!-- BOOKS-GENERATED:breadcrumbs-jsonld:END -->
     <link rel="icon" type="image/png" href="../../favicon.png?v=20260818">
+    <link rel="icon" type="image/svg+xml" href="../../assets/ys_light_logo.svg" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/svg+xml" href="../../assets/ys_dark_logo.svg" media="(prefers-color-scheme: dark)">
     <link rel="stylesheet" href="../../styles.css">
     <link rel="stylesheet" href="../../kofi-footer.css">
     <script src="../../disable-context-menu.js?v=20261209-2" defer></script>
   </head>
   <body class="product-landing-page" data-disable-context-menu>
     <main class="site product-landing-site">
-      <nav class="product-landing-nav" aria-label="Product navigation"><a href="../../index.html">← Books</a></nav>
+      <nav class="product-landing-nav" aria-label="Product navigation"><a href="../../books/index.html">← Books</a></nav>
       <article class="product-landing-card">
         <div class="product-landing-art"><img src="../../shop-assets/even-if-the-light-forgets-generic.jpg" alt="Even if the Light Forgets — Volume I cover"></div>
         <div class="product-landing-copy">

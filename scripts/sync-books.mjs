@@ -38,8 +38,24 @@ const catalogGrid = `<div class="books-grid">\n${storefrontBooks.map((work) => {
   </article>`;
 }).join("\n")}\n</div>`;
 
-for (const file of ["index.html", "books.html"]) {
+for (const file of ["books.html"]) {
   await update(file, (html) => replaceGeneratedBlock(replaceGeneratedBlock(html, "page-jsonld", homeGraph), "catalog-grid", catalogGrid));
+}
+
+// GitHub Pages serves the clean /books/ route from this directory. Rebase the
+// legacy root-level storefront's local links and assets for the directory.
+const storefront = await readFile(resolve(root, "books.html"), "utf8");
+const directoryStorefront = storefront
+  .replace(/\b(href|src)="([^"]+)"/g, (match, attr, url) => {
+    if (/^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(url)) return match;
+    return `${attr}="../${url.replace(/^\.\//, "")}"`;
+  })
+  .replace('href="../books.html" aria-current="page">Books', 'href="./index.html" aria-current="page">Books');
+const directoryPath = resolve(root, "books/index.html");
+if (check) {
+  if (await readFile(directoryPath, "utf8") !== directoryStorefront) throw new Error("books/index.html is out of sync with books.html");
+} else {
+  await writeFile(directoryPath, directoryStorefront);
 }
 
 const authorGraph = jsonLd([{
