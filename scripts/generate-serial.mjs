@@ -191,7 +191,7 @@ function mainNavigation(active, rootPrefix) {
     ["Coming Soon", `${rootPrefix}coming-soon.html`, "coming-soon"],
     ["Serial", `${rootPrefix}serial/how-long-things-hold/index.html`, "serial"],
     ["Works", `${rootPrefix}works.html`, "works"],
-    ["Journal", "https://indefenceofnonsense.substack.com", "journal"],
+    ["Journal", "https://ysgoldt.substack.com/", "journal"],
     ["About", `${rootPrefix}about.html`, "about"],
     ["Contact", `${rootPrefix}contact.html`, "contact"],
     ["Press", `${rootPrefix}press.html`, "press"],

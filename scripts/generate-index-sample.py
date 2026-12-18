@@ -124,7 +124,7 @@ def render_page(source):
         <a class="tab active" href="./books/index.html" aria-current="page">Books</a>
         <a class="tab" href="./coming-soon.html">Coming Soon</a>
         <a class="tab" href="./works.html">Works</a>
-        <a class="tab" href="https://indefenceofnonsense.substack.com" target="_blank" rel="noopener noreferrer">Journal</a>
+        <a class="tab" href="https://ysgoldt.substack.com/" target="_blank" rel="noopener noreferrer">Journal</a>
         <a class="tab" href="./about.html">About</a>
         <a class="tab" href="./contact.html">Contact</a>
         <a class="tab" href="./press.html">Press</a>
