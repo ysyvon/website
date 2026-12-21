@@ -17,6 +17,7 @@
   "works": [
     {
       "id": "even-if-the-light-forgets-volume-i",
+      "freeReadUrl": "https://booksirens.com/book/LQLVH6Z/O5YJ8BF",
       "title": "Even if the Light Forgets — Volume I",
       "type": "Novel",
       "status": "published",
@@ -58,6 +59,7 @@
     },
     {
       "id": "an-index-of-vanishing-part-i",
+      "freeReadUrl": "https://booksirens.com/book/HEWJZ9U/YQ9OK1U",
       "title": "An Index of Vanishing — Part I",
       "type": "Novella",
       "status": "published",
@@ -195,6 +197,7 @@
     },
     {
       "id": "one-small-proof",
+      "freeReadUrl": "https://booksirens.com/book/ZN0ZPC1/WCKBSO7",
       "entityId": "https://ysgoldt.com/books.json#one-small-proof",
       "title": "One Small Proof",
       "type": "Short story",

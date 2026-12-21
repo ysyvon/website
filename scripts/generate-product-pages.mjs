@@ -8,6 +8,7 @@ import { bookGraph, catalogue, editionFacts, escapeHtml, jsonLd, localHref, purc
 // --check verifies that every published copy matches without writing files.
 const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const pages = [
+  ["one-small-proof", "one-small-proof"],
   ["an-index-of-vanishing-part-i", "an-index-of-vanishing-part-i"],
   ["even-if-the-light-forgets-volume-i", "even-if-the-light-forgets-volume-i"],
   ["the-strange-mercy-of-listening", "the-strange-mercy-of-listening"],

@@ -46,6 +46,10 @@ export function validateCatalogue(data = catalogue) {
     if (!["published", "forthcoming", "ongoing"].includes(work.status)) throw new Error(`${work.id}: bad status`);
     if (!work.canonicalUrl.startsWith(`${siteOrigin}/`)) throw new Error(`${work.id}: destination must be on the official site`);
     if (!Array.isArray(work.editions)) throw new Error(`${work.id}: missing editions`);
+    if (work.freeReadUrl) {
+      const url = new URL(work.freeReadUrl);
+      if (url.origin !== "https://booksirens.com" || url.username || url.password) throw new Error(`${work.id}: unsafe free reading URL`);
+    }
     const editionIds = new Set();
     for (const edition of work.editions) {
       if (!edition.id || !edition.format || !edition.canonicalUrl) throw new Error(`${work.id}: incomplete edition`);
@@ -175,11 +179,12 @@ export function editionFacts(work) {
 }
 
 export function purchaseActions(work) {
-  const actions = work.editions.filter((edition) => edition.purchaseUrl).sort((a, b) => Number(new URL(a.purchaseUrl).origin !== siteOrigin) - Number(new URL(b.purchaseUrl).origin !== siteOrigin)).map((edition) => {
+  const actions = work.editions.filter((edition) => edition.purchaseUrl && !(work.freeReadUrl && ["Digital", "Ebook", "PDF"].includes(edition.format))).sort((a, b) => Number(new URL(a.purchaseUrl).origin !== siteOrigin) - Number(new URL(b.purchaseUrl).origin !== siteOrigin)).map((edition) => {
     const external = new URL(edition.purchaseUrl).origin !== siteOrigin;
     const label = external ? `${edition.format} edition` : `Buy directly from Ys Goldt — ${edition.format}`;
     return `<a class="cta-button product-buy-button" href="${escapeHtml(edition.purchaseUrl)}"${external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${escapeHtml(label)} →</a>`;
   });
+  if (work.freeReadUrl) actions.unshift(`<a class="cta-button product-buy-button" href="${escapeHtml(work.freeReadUrl)}" target="_blank" rel="noopener noreferrer">Read for free →</a>`);
   if (work.purchaseNotice) actions.push(`<span class="cta-button product-coming-soon">${escapeHtml(work.purchaseNotice)}</span>`);
   for (const format of work.forthcomingFormats || []) actions.push(`<span class="cta-button product-coming-soon" aria-disabled="true">${escapeHtml(format)} edition coming soon</span>`);
   if (!actions.length && work.readUrl) actions.push(`<a class="cta-button product-buy-button" href="${escapeHtml(work.readUrl)}">Read for free →</a>`);
