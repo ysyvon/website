@@ -42,11 +42,11 @@
 
 .landing {
   position: relative;
-  top: -15px;
+  top: 0;
   width: min(1040px, calc(100% - 80px));
   min-height: 100svh;
   margin: 0 auto;
-  padding: 64px 0;
+  padding: 24px 0 40px;
   display: grid;
   grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
   align-items: start;
@@ -98,6 +98,10 @@
 .landing-statement .nmu-wordmark {
   font-size: 1.12em;
   line-height: inherit;
+}
+
+.landing-visual {
+  min-width: 0;
 }
 
 .landing-portrait {
@@ -195,7 +199,7 @@
 }
 
 @media (min-width: 761px) {
-  .landing-portrait {
+  .landing-visual {
     grid-column: 1;
     grid-row: 1;
   }
@@ -207,15 +211,14 @@
 
   .landing {
     top: 0;
-    height: 100dvh;
-    min-height: 0;
-    padding: 13px 0 33px;
+    min-height: 100svh;
+    padding: 24px 0 40px;
   }
 }
 
 @media (min-width: 761px) and (max-height: 700px) {
   .landing {
-    padding: 13px 0 23px;
+    padding: 24px 0 32px;
   }
 
   .landing-statement {
@@ -238,7 +241,7 @@
 
 @media (min-width: 761px) and (max-height: 580px) {
   .landing {
-    padding: 9px 0 9px;
+    padding: 24px 0;
   }
 
   .landing h1 {
@@ -260,7 +263,7 @@
   .landing {
     width: min(520px, calc(100% - 40px));
     min-height: auto;
-    padding: 32px 0 48px;
+    padding: 40px 0 48px;
     grid-template-columns: 1fr;
     gap: 24px;
   }
@@ -269,7 +272,7 @@
     margin-bottom: 16px;
   }
 
-  .landing-portrait {
+  .landing-visual {
     grid-row: 1;
     width: 88%;
     max-width: 360px;
