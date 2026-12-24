@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { bookGraph, catalogue, editionFacts, escapeHtml, jsonLd, localHref, purchaseActions, replaceGeneratedBlock, validateCatalogue } from "./book-catalogue.mjs";
+import { bookGraph, catalogue, escapeHtml, jsonLd, localHref, purchaseActions, replaceGeneratedBlock, validateCatalogue } from "./book-catalogue.mjs";
 
 // Templates own presentation and prose; books.json owns bibliographic facts.
 // Edit a template or the catalogue, then rebuild the published page.
@@ -34,7 +34,7 @@ for (const [slug, workId] of pages) {
     ],
   }]));
   html = replaceGeneratedBlock(html, "purchase-actions", purchaseActions(work));
-  html = replaceGeneratedBlock(html, "edition-facts", editionFacts(work));
+  html = replaceGeneratedBlock(html, "edition-facts", "");
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${escapeHtml(work.title)} | ${escapeHtml(work.type)} by Ys Goldt</title>`);
   html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeHtml(work.description)}">`);
   for (const kind of ["og", "twitter"]) {

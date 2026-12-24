@@ -165,19 +165,6 @@ export function statusLabel(work) {
   return `Forthcoming · ${date}`;
 }
 
-export function editionFacts(work) {
-  const details = [
-    `<div><dt>Author</dt><dd><a href="${localHref(catalogue.author.url, new URL(work.canonicalUrl).pathname)}">${escapeHtml(catalogue.author.name)}</a></dd></div>`,
-    `<div><dt>Status</dt><dd>${escapeHtml(statusLabel(work))}</dd></div>`,
-  ];
-  if (work.publisherId) details.push(`<div><dt>Publisher</dt><dd><a href="${localHref(catalogue.publisher.url, new URL(work.canonicalUrl).pathname)}">${escapeHtml(catalogue.publisher.name)}</a></dd></div>`);
-  if (work.publicationDate) details.push(`<div><dt>Publication</dt><dd>${escapeHtml(work.publicationDate)}</dd></div>`);
-  for (const edition of work.editions) {
-    details.push(`<div><dt>${escapeHtml(edition.format)} edition</dt><dd>${edition.isbn13 ? `ISBN ${edition.isbn13}` : "No ISBN listed"}${edition.pages ? ` · ${edition.pages} pages` : ""}${edition.price !== undefined ? ` · ${escapeHtml(edition.currency)} ${escapeHtml(edition.price)} · ${escapeHtml(edition.availability)}` : ""}</dd></div>`);
-  }
-  return `<dl class="book-publication-details" aria-label="Publication and edition details">\n${details.map((detail) => `  ${detail}`).join("\n")}\n</dl>`;
-}
-
 export function purchaseActions(work) {
   const actions = work.editions.filter((edition) => edition.purchaseUrl && !(work.freeReadUrl && ["Digital", "Ebook", "PDF"].includes(edition.format))).sort((a, b) => Number(new URL(a.purchaseUrl).origin !== siteOrigin) - Number(new URL(b.purchaseUrl).origin !== siteOrigin)).map((edition) => {
     const external = new URL(edition.purchaseUrl).origin !== siteOrigin;

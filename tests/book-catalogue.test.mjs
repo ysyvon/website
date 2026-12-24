@@ -103,13 +103,16 @@ test("public HTML contains matching structured data and crawlable edition facts"
     assert.equal(work.publisherId, catalogue.publisher.id);
     const page = new URL(work.canonicalUrl).pathname.slice(1) + "index.html";
     const html = await readFile(resolve(root, page), "utf8");
-    assert.match(html, /href="https:\/\/nachtljocht\.com\/"[^>]*>Nachtljocht Press<\/a>/, page);
+    const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, source]) => JSON.parse(source)["@graph"] || []);
+    assert.ok(graphs.flat().some((node) => node.publisher?.url === catalogue.publisher.url && node.publisher?.name === catalogue.publisher.name), page);
   }
   for (const isbn of expected.keys()) {
     const work = catalogue.works.find((item) => item.editions.some((edition) => edition.isbn13 === isbn));
     const page = new URL(work.canonicalUrl).pathname.slice(1) + "index.html";
     const html = await readFile(resolve(root, page), "utf8");
-    assert.match(html.slice(html.indexOf("<body")), new RegExp(isbn), page);
+    const graphs = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(([, source]) => JSON.parse(source)["@graph"] || []);
+    assert.ok(graphs.flat().some((node) => node.isbn === isbn), page);
+    assert.doesNotMatch(html, /class="book-publication-details"/, page);
   }
   const storefront = await readFile(resolve(root, "books/index.html"), "utf8");
   assert.equal(storefront.match(/class="books-store"/g)?.length, 1);
