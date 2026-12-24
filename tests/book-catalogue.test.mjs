@@ -141,9 +141,9 @@ test("the book grid is local and product pages link to their reading or purchase
     ["an-index-of-vanishing-part-i", "https://booksirens.com/book/HEWJZ9U/YQ9OK1U"],
     ["even-if-the-light-forgets-volume-i", "https://booksirens.com/book/LQLVH6Z/O5YJ8BF"],
     ["one-small-proof", "https://booksirens.com/book/ZN0ZPC1/WCKBSO7"],
+    ["the-strange-mercy-of-listening", "https://booksirens.com/book/JL1NUUA/EZ2WJT8"],
   ]);
   const listings = new Map([
-    ["the-strange-mercy-of-listening", "https://ko-fi.com/s/de7446af75"],
     ["shelves-of-memory-digital", "https://ko-fi.com/s/d89808e9fb"],
   ]);
   const html = await readFile(resolve(root, "books.html"), "utf8");
