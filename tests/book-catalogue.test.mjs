@@ -147,7 +147,7 @@ test("the book grid is local and product pages link to their reading or purchase
     ["the-strange-mercy-of-listening", "https://booksirens.com/book/JL1NUUA/EZ2WJT8"],
   ]);
   const listings = new Map([
-    ["shelves-of-memory-digital", "https://ko-fi.com/s/d89808e9fb"],
+    ["shelves-of-memory-digital", null],
   ]);
   const html = await readFile(resolve(root, "books.html"), "utf8");
   assert.equal(html.match(/class="books-grid-card"/g)?.length, freeLinks.size + listings.size);
@@ -164,7 +164,12 @@ test("the book grid is local and product pages link to their reading or purchase
   }
   for (const [slug, url] of listings) {
     const page = await readFile(resolve(root, "shop", slug, "index.html"), "utf8");
-    assert.ok(page.includes(`href="${url}" target="_blank" rel="noopener noreferrer"`), slug);
+    if (url) {
+      assert.ok(page.includes(`href="${url}" target="_blank" rel="noopener noreferrer"`), slug);
+    } else {
+      assert.match(page, /Out of print/, slug);
+      assert.doesNotMatch(page, /href="https:\/\/ko-fi\.com\/s\//, slug);
+    }
   }
   const volumeWork = catalogue.works.find((work) => work.id === "even-if-the-light-forgets-volume-i");
   assert.equal(volumeWork.editions.find((edition) => edition.id === "digital")?.purchaseUrl, "https://ko-fi.com/s/fa8470f912");
