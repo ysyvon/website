@@ -77,19 +77,6 @@
   margin-top: 1em;
 }
 
-.landing-cv-link {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.landing-cv-link:focus-visible {
-  outline: 2px solid var(--fg);
-  outline-offset: 3px;
-}
-
 .landing-statement a {
   text-decoration: underline;
   text-underline-offset: 0.16em;
