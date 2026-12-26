@@ -153,16 +153,15 @@
       "genre": ["Poetry", "Contemporary poetry"],
       "keywords": ["grief", "longing", "love", "memory"],
       "language": "en",
-      "forthcomingFormats": ["Paperback"],
       "editions": [
         {
           "id": "digital",
           "format": "Digital",
           "pages": 32,
-          "canonicalUrl": "https://ysgoldt.com/shop/shelves-of-memory-digital/",
-          "purchaseUrl": "https://ko-fi.com/s/d89808e9fb"
+          "canonicalUrl": "https://ysgoldt.com/shop/shelves-of-memory-digital/"
         }
-      ]
+      ],
+      "purchaseNotice": "Out of print"
     },
     {
       "id": "how-long-things-hold",
