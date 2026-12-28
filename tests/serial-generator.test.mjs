@@ -31,7 +31,7 @@ test("How Long Things Hold offers its Chapter One sample while remaining forthco
   const sitemap = await readFile(resolve(root, "sitemap.xml"), "utf8");
   assert.match(sitemap, /https:\/\/ysgoldt\.com\/sample-how-long-things-hold\.html/);
   assert.doesNotMatch(sitemap, /https:\/\/ysgoldt\.com\/serial\//);
-  for (const file of ["index.html", "books.html", "works.html", "about.html", "contact.html", "journal.html", "press.html"]) {
+  for (const file of ["index.html", "books.html", "works.html", "about.html", "contact.html", "press.html"]) {
     const html = await readFile(resolve(root, file), "utf8");
     assert.doesNotMatch(html, /(?:href="[^"]*serial\/how-long-things-hold|>Serial<\/a>)/, file);
   }

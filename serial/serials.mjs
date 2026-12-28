@@ -19,10 +19,6 @@ export const serials = [
     samplePath: book.sampleUrl ? new URL(book.sampleUrl).pathname : null,
     sampleSource: "serial/content/how-long-things-hold-chapter-one.md",
     sampleUpdated: "2026-10-16",
-    relatedArticle: {
-      url: "https://ysgoldt.com/journal-posts/2026-10-15-untitled-95cbd233.html",
-      id: "https://ysgoldt.com/journal-posts/2026-10-15-untitled-95cbd233.html#article",
-    },
     blurb: [
       "For eleven hundred years, Eîra has lived alone among the ruins of a forgotten civilisation. Like all Vasentia, she was cultivated through alchemy—flesh and blood born of intentional design, made to outlast the humans who created her. Now she spends her days tending a library whose books have long since turned to dust, naming the foxes that wander through the ruins, and remembering a father who she says made her only because he loved her.",
       "Then Sâel arrives.",
