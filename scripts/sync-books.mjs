@@ -76,7 +76,7 @@ await update("coming-soon.html", (html) => {
     next = replaceGeneratedBlock(next, `${work.id}-title-facts`, "");
     const heading = new RegExp(`<h2 class="forthcoming-title" id="${work.id}-title"><em>[^<]*<\\/em><\\/h2>`);
     next = next.replace(heading, `<h2 class="forthcoming-title" id="${work.id}-title"><em>${escapeHtml(work.title)}</em></h2>`);
-    const cardStart = next.lastIndexOf('<article class="forthcoming-book">', next.indexOf(`id="${work.id}-title"`));
+    const cardStart = next.lastIndexOf('<article class="forthcoming-book', next.indexOf(`id="${work.id}-title"`));
     const cardEnd = next.indexOf('</article>', cardStart) + '</article>'.length;
     const card = next.slice(cardStart, cardEnd).replace(/<img class="forthcoming-cover"[^>]*>/, `<img class="forthcoming-cover" src="${escapeHtml(localHref(work.image, "/coming-soon.html"))}" alt="Cover of ${escapeHtml(work.title)} by Ys Goldt" width="${work.imageWidth}" height="${work.imageHeight}">`);
     next = next.slice(0, cardStart) + card + next.slice(cardEnd);
