@@ -69,7 +69,7 @@ const authorGraph = jsonLd([{
 }]);
 await update("about.html", (html) => replaceGeneratedBlock(html, "page-jsonld", authorGraph));
 
-const announced = ["if-not-heaven", "where-neither-of-us-ends", "how-long-things-hold"].map((id) => catalogue.works.find((work) => work.id === id));
+const announced = ["if-not-heaven", "where-neither-of-us-ends"].map((id) => catalogue.works.find((work) => work.id === id));
 await update("coming-soon.html", (html) => {
   let next = replaceGeneratedBlock(html, "page-jsonld", jsonLd(announced.flatMap(bookGraph)));
   for (const work of announced) {
