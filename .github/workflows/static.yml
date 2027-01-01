@@ -9,6 +9,11 @@ on:
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
+  # The interval job below allows publication every third UTC day, including
+  # across month boundaries (unlike a */3 day-of-month cron expression).
+  schedule:
+    - cron: '17 6 * * *'
+
 # Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
 permissions:
   contents: read
@@ -22,7 +27,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  refresh-interval:
+    runs-on: ubuntu-latest
+    outputs:
+      publish: ${{ steps.interval.outputs.publish }}
+    steps:
+      - name: Check three-day interval
+        id: interval
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" != "schedule" ] || [ "$(( $(date -u +%s) / 86400 % 3 ))" -eq 0 ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: refresh-interval
+    if: needs.refresh-interval.outputs.publish == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -41,6 +62,8 @@ jobs:
         run: |
           mkdir -p _site
           rsync -a --exclude='.*' --exclude='_site/' --exclude='scripts/' --exclude='tests/' --exclude='*.md' --exclude='*.mjs' --exclude='*.py' --exclude='journal-export.json' ./ _site/
+      - name: Refresh only the homepage Substack card
+        run: python3 scripts/refresh-substack.py _site/index.html
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:

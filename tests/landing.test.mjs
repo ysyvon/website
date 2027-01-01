@@ -8,12 +8,12 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 test("landing links, identity and local assets", async () => {
   const html = await readFile(resolve(root, "index.html"), "utf8");
-  assert.match(html, /<h1>Ys Goldt<\/h1>/);
-  assert.match(html, /<span class="venture-name venture-mono">menhîrrum<\/span>/);
-  assert.match(html, /class="venture-name nmu-wordmark">not my <span>usual<\/span>/);
-  assert.match(html, /Speculative fiction exploring memory, myth, consciousness and the nature of reality\./);
+  assert.match(html, /I'm Ys Goldt\. Author, independent publisher/);
+  assert.doesNotMatch(html, /<h1\b|venture-links|nmu-wordmark/);
+  assert.match(html, /Strange and tender fiction spanning historical romance, speculative fiction, and fantasy\./);
+  assert.match(html, /<!-- substack-card:start -->[\s\S]*href="https:\/\/ysgoldt\.substack\.com\/p\/[^\"]+"[\s\S]*<!-- substack-card:end -->/);
   assert.doesNotMatch(html, /<footer\b|<p class="page-subtitle"/);
-  for (const href of ["./books/index.html", "https://nachtljocht.com", "https://menhirrum.com", "https://notmyusual.com"]) {
+  for (const href of ["./books/index.html", "./coming-soon.html"]) {
     assert.ok(html.includes(`href="${href}"`), href);
   }
   for (const page of ["index.html", "books/index.html"]) {
@@ -37,6 +37,6 @@ test("storefront metadata and fonts retain their destinations", async () => {
   assert.match(books, /href="\.\.\/books\/index\.html" aria-label="Books by Ys Goldt"/);
   assert.equal(books.match(/class="books-grid-card"/g)?.length, 5);
   const css = await readFile(resolve(root, "landing.css"), "utf8");
-  assert.match(css, /font-family: "Space Mono"/);
+  assert.match(css, /font-family: Georgia, "Times New Roman", serif/);
   for (const [, url] of css.matchAll(/url\("([^"]+)"\)/g)) await access(resolve(root, url));
 });

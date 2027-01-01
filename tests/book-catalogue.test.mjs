@@ -95,7 +95,8 @@ test("public HTML contains matching structured data and crawlable edition facts"
   for (const work of catalogue.works) assert.ok(press.includes(work.title), work.title);
   const comingSoon = await readFile(resolve(root, "coming-soon.html"), "utf8");
   assert.match(comingSoon, /<h2 class="forthcoming-title" id="if-not-heaven-title">/);
-  assert.doesNotMatch(comingSoon, /How Long Things Hold|how-long-things-hold-title|sample-how-long-things-hold/);
+  assert.match(comingSoon, /<h2 class="forthcoming-title" id="how-long-things-hold-title">/);
+  assert.doesNotMatch(comingSoon, /sample-how-long-things-hold/);
   assert.doesNotMatch(comingSoon, /One Small Proof|one-small-proof/);
   assert.doesNotMatch(press, /id="nachtljocht-press"|publisher-jsonld/);
   assert.equal(catalogue.publisher.url, "https://nachtljocht.com/");
