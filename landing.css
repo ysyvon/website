@@ -256,3 +256,29 @@
 @media (max-width: 420px) {
   .editorial-card { gap: 14px; padding: 16px; }
 }
+
+/* Keep both columns comfortable within a laptop browser's shorter viewport. */
+@media (min-width: 761px) and (max-width: 1500px) and (max-height: 900px) {
+  .landing {
+    width: min(1180px, calc(100% - 64px));
+    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 52px);
+    padding: 28px 0 32px;
+  }
+  .landing-statement { font-size: 17px; line-height: 1.5; }
+  .landing-statement p + p { margin-top: 0.65em; }
+  .landing-statement .greeting { margin-bottom: 0.65em; }
+  .editorial-card {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 22px;
+    padding: 18px 20px;
+    margin-top: 16px;
+  }
+  .books-feature { margin-top: 24px; }
+  .feature-kicker { font-size: 15px; }
+  .feature-title { font-size: 23px; }
+  .feature-description { font-size: 15px; }
+  .feature-link { font-size: 16px; margin-top: 7px; }
+  .landing-sidebar .currently { margin-top: 24px; gap: 10px; }
+  .landing-sidebar .currently-copy { font-size: 15px; line-height: 1.5; }
+}
