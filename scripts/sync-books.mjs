@@ -60,7 +60,7 @@ if (check) {
 
 const authorGraph = jsonLd([{
   "@type": "Person", "@id": catalogue.author.id, name: catalogue.author.name, url: catalogue.author.url,
-  mainEntityOfPage: catalogue.author.url, image: "https://ysgoldt.com/assets/YsGoldt_AuthorPhoto.jpg",
+  mainEntityOfPage: catalogue.author.url, image: "https://ysgoldt.com/assets/YSGOLDT.jpg",
   jobTitle: ["Writer", "Artist", "Editor"],
   description: "Ys Goldt is a multidisciplinary writer and artist working across fiction, interactive media, design, and performance.",
   sameAs: catalogue.author.sameAs,
