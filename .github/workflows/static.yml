@@ -62,8 +62,20 @@ jobs:
         run: |
           mkdir -p _site
           rsync -a --exclude='.*' --exclude='_site/' --exclude='scripts/' --exclude='tests/' --exclude='*.md' --exclude='*.mjs' --exclude='*.py' --exclude='journal-export.json' ./ _site/
+      - name: Fetch the public Substack feed
+        id: substack-feed
+        continue-on-error: true
+        run: |
+          curl --fail --location --retry 3 --retry-all-errors --max-time 30 \
+            --user-agent 'Mozilla/5.0 (compatible; YsGoldtHomepage/1.0)' \
+            'https://ysgoldt.substack.com/feed' \
+            --output "$RUNNER_TEMP/substack-feed.xml"
       - name: Refresh only the homepage Substack card
-        run: python3 scripts/refresh-substack.py _site/index.html
+        if: steps.substack-feed.outcome == 'success'
+        run: python3 scripts/refresh-substack.py _site/index.html --feed-file "$RUNNER_TEMP/substack-feed.xml"
+      - name: Keep the saved card if Substack is unavailable
+        if: steps.substack-feed.outcome == 'failure'
+        run: echo '::warning::Substack feed could not be fetched after retries. Publishing the saved card; the next scheduled run will retry.'
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:
