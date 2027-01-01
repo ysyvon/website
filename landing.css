@@ -86,6 +86,11 @@
 .currently-copy p { margin: 0; }
 .currently-copy p + p { margin-top: 0.4em; }
 .currently-copy a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+.social-links { display: flex; align-items: center; gap: 8px; margin-top: 18px; }
+.social-links a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--fg); }
+.social-links svg { display: block; width: 23px; height: 23px; }
+.social-links a:hover { color: var(--olive); }
+.social-links a:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 
 .editorial-card {
   display: grid;
